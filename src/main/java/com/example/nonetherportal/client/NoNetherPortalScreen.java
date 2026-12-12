@@ -21,9 +21,10 @@ public class NoNetherPortalScreen extends Screen {
 	protected void init() {
 		int centerX = this.width / 2;
 
-		StringWidget title = new StringWidget(centerX - 100, 30, 200, 20, this.title, this.font);
-		title.alignCenter();
-		this.addRenderableWidget(title);
+		// Centre the title by sizing the widget to the text instead of using alignCenter().
+		int titleWidth = this.font.width(this.title);
+		StringWidget titleWidget = new StringWidget(centerX - titleWidth / 2, 30, titleWidth, 20, this.title, this.font);
+		this.addRenderableWidget(titleWidget);
 
 		this.toggleButton = Button.builder(toggleText(), button -> {
 			NoNetherPortalConfig cfg = NoNetherPortalConfig.get();
@@ -46,6 +47,7 @@ public class NoNetherPortalScreen extends Screen {
 	@Override
 	public void onClose() {
 		NoNetherPortalConfig.save();
-		this.minecraft.setScreen(this.parent);
+		// 26.3: Minecraft.setScreen() was removed; screens are set through the Gui.
+		this.minecraft.gui.setScreen(this.parent);
 	}
 }
