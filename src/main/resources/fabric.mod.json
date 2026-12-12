@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "nonetherportal",
+	"version": "${version}",
+	"name": "No Nether Portal",
+	"description": "Prevents you from being teleported through Nether portals. Can be toggled in the Mod Menu.",
+	"authors": [
+		"You"
+	],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.example.nonetherportal.NoNetherPortal"
+		],
+		"modmenu": [
+			"com.example.nonetherportal.client.NoNetherPortalModMenu"
+		]
+	},
+	"mixins": [
+		"nonetherportal.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}
